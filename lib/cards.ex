@@ -7,8 +7,8 @@ defmodule Cards do
     Returns a list of strings representing a deck of playing cards
   """
   def create_deck do
-    values = ["Ace", "Two", "Three","Four","Five","Six","Seven","Eight","Nine","Ten","J","Queen","King"]
-    suits = ["Spades","Clubs","Hearts","Diamonds"]
+    values = ["Ace", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "J", "Queen", "King"]
+    suits = ["Spades", "Clubs", "Hearts", "Diamonds"]
 
     for suit <- suits, value <- values do
       "#{value} of #{suit}"
@@ -33,7 +33,7 @@ defmodule Cards do
 
   """
   def contains?(deck, card) do
-    Enum.member?(deck,card)
+    Enum.member?(deck, card)
   end
 
 @doc """
@@ -49,7 +49,7 @@ defmodule Cards do
 
 """
   def deal(deck, hand_size) do
-    Enum.split(deck,hand_size)
+    Enum.split(deck, hand_size)
   end
 
   @doc """
@@ -65,7 +65,7 @@ defmodule Cards do
   """
   def load(filename) do
     case File.read(filename) do
-      {:ok,binary} -> :erlang.binary_to_term(binary)
+      {:ok, binary} -> :erlang.binary_to_term(binary)
       {:error, _reason} -> "That file does not exist"
     end
   end
